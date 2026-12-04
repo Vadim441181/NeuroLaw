@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router';
-import AppLayout from './components/AppLayout';
-import Login from './pages/LoginPage';
+import AppLayout from './common/AppLayout';
+import Login from './pages/auth/LoginPage';
 
 import CheckHistory from './pages/lawyer/CheckHistoryPage';
 import CheckResults from './pages/lawyer/CheckResultPage';
@@ -12,12 +12,14 @@ import VersionCompare from './pages/lawyer/VersionComparePage';
 import AdminUsers from './pages/admin/AdminUsersPage';
 import CorporateRequirements from './pages/admin/CorporateRequirementsPage';
 import SedIntegrations from './pages/admin/SedIntegrationsPage';
+import ActivateAccountPage from './pages/auth/ActivateAccountPage';
 
 export default function App() {
     return (
         <Routes>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/activate" element={<ActivateAccountPage />} />
 
             <Route element={<AppLayout role="lawyer" />}>
                 <Route path="/dashboard" element={<Dashboard />} />
@@ -25,7 +27,7 @@ export default function App() {
                 <Route path="/check" element={<DocumentCheck />} />
                 <Route path="/history" element={<CheckHistory />} />
                 <Route path="/compare" element={<VersionCompare />} />
-                <Route path="/history/:chekId" element={<CheckResults />} />
+                <Route path="/history/:checkId" element={<CheckResults />} />
             </Route>
 
             <Route element={<AppLayout role="admin" />}>
