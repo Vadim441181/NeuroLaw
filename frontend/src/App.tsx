@@ -2,12 +2,10 @@ import { Navigate, Route, Routes } from 'react-router';
 import AppLayout from './common/AppLayout';
 import Login from './pages/auth/LoginPage';
 
-import CheckHistory from './pages/lawyer/CheckHistoryPage';
-import CheckResults from './pages/lawyer/CheckResultPage';
+
 import Dashboard from './pages/lawyer/DashboardPage';
-import DocumentCheck from './pages/lawyer/DocumentCheckPage';
+import Documents from './pages/lawyer/DocumentsPage';
 import DocumentUpload from './pages/lawyer/DocumentUploadPage';
-import VersionCompare from './pages/lawyer/VersionComparePage';
 
 import AdminUsers from './pages/admin/AdminUsersPage';
 import CorporateRequirements from './pages/admin/CorporateRequirementsPage';
@@ -24,10 +22,8 @@ export default function App() {
             <Route element={<AppLayout role="lawyer" />}>
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/upload" element={<DocumentUpload />} />
-                <Route path="/check" element={<DocumentCheck />} />
-                <Route path="/history" element={<CheckHistory />} />
-                <Route path="/compare" element={<VersionCompare />} />
-                <Route path="/history/:checkId" element={<CheckResults />} />
+                <Route path="/documents" element={<Documents />} />
+
             </Route>
 
             <Route element={<AppLayout role="admin" />}>

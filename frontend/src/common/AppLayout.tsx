@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useLocation, matchPath} from 'react-router';
 import {
     Bell, CircleQuestionMark, Scale,
-    House, CloudUpload, FileText, Clock, Layers,
+    House, CloudUpload, FileText,
     Users, ClipboardList, Database,
 } from 'lucide-react';
 
@@ -14,9 +14,7 @@ const navigation = {
         items: [
             { to: '/dashboard', label: 'Главная', icon: House },
             { to: '/upload', label: 'Загрузка документа', icon: CloudUpload },
-            { to: '/check', label: 'Проверка документа', icon: FileText },
-            { to: '/history', label: 'История проверок', icon: Clock },
-            { to: '/compare', label: 'Сравнение версий', icon: Layers },
+            { to: '/documents', label: 'Документы', icon: FileText },
         ],
     },
     admin: {
